@@ -17,6 +17,7 @@ public class CollectionUI : MonoBehaviour
 
     [Header("Preview")]
     [SerializeField] private TMP_Text previewText;
+    [SerializeField] private GameObject previewDragon;
 
     private readonly string[] creatureNames =
     {
@@ -53,6 +54,7 @@ public class CollectionUI : MonoBehaviour
         }
 
         collectionPanel.SetActive(false);
+        previewDragon.SetActive(false);
     }
 
     private void OpenCollection()
@@ -67,11 +69,14 @@ public class CollectionUI : MonoBehaviour
     {
         collectionPanel.SetActive(false);
         collectionButton.gameObject.SetActive(true);
+
+        previewDragon.SetActive(false);
     }
 
     private void RefreshCollection()
     {
         selectedCreature = -1;
+        previewDragon.SetActive(false);
 
         for (int i = 0; i < creatureSlots.Length; i++)
         {
@@ -114,11 +119,21 @@ public class CollectionUI : MonoBehaviour
         for (int i = 0; i < creatureSlots.Length; i++)
         {
             bool isSelected = i == selectedCreature;
+
             creatureSlots[i].image.color =
                 isSelected ? selectedColor : discoveredColor;
         }
 
-        previewText.text =
-            creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";
+        if (creatureId == 0)
+        {
+            previewDragon.SetActive(true);
+            previewText.text = "DRAGON";
+        }
+        else
+        {
+            previewDragon.SetActive(false);
+            previewText.text =
+                creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";
+        }
     }
 }
