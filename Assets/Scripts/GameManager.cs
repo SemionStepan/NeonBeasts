@@ -1,7 +1,10 @@
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
+using Unity.Scripting.LifecycleManagement;
 
+[NoAutoStaticsCleanup]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -13,18 +16,28 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
-
         collected = 0;
-        UpdateCounter();
 
+        UpdateCounter();
         winPanel.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     public void CollectCreature()
     {
         collected++;
-
         UpdateCounter();
 
         if (collected >= 5)
@@ -36,6 +49,13 @@ public class GameManager : MonoBehaviour
 
     private void UpdateCounter()
     {
-        counterText.text = $"CREATURES: {collected}/5";
+        counterText.text = $"BEASTS: {collected}/5";
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex
+        );
     }
 }

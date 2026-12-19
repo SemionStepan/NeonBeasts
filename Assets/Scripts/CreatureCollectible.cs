@@ -4,15 +4,14 @@ using TMPro;
 
 public class CreatureCollectible : MonoBehaviour
 {
+    [SerializeField] private TMP_Text interactionText;
+
     private bool playerNearby;
     private bool collected;
 
-    private TMP_Text interactionText;
-
     private void Start()
     {
-        interactionText = GameObject.Find("InteractionText")
-            .GetComponent<TMP_Text>();
+        interactionText.gameObject.SetActive(false);
     }
 
     private void Update()
