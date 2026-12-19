@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private TMP_Text counterText;
     [SerializeField] private GameObject winPanel;
+    [SerializeField] private GameObject startPanel;
+    [SerializeField] private PlayerController playerController;
 
     private int collected;
 
@@ -26,7 +28,10 @@ public class GameManager : MonoBehaviour
         collected = 0;
 
         UpdateCounter();
+
         winPanel.SetActive(false);
+        startPanel.SetActive(true);
+        playerController.enabled = false;
     }
 
     private void OnDestroy()
@@ -35,16 +40,19 @@ public class GameManager : MonoBehaviour
             Instance = null;
     }
 
+    public void StartGame()
+    {
+        startPanel.SetActive(false);
+        playerController.enabled = true;
+    }
+
     public void CollectCreature()
     {
         collected++;
         UpdateCounter();
 
         if (collected >= 5)
-        {
             winPanel.SetActive(true);
-            Debug.Log("YOU WIN!");
-        }
     }
 
     private void UpdateCounter()
