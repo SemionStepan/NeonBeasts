@@ -27,6 +27,17 @@ public class CollectionUI : MonoBehaviour
         "BEAST 5"
     };
 
+    private readonly Color discoveredColor =
+        new Color32(18, 59, 80, 255);
+
+    private readonly Color lockedColor =
+        new Color32(20, 25, 38, 255);
+
+    private readonly Color selectedColor =
+        new Color32(0, 170, 210, 255);
+
+    private int selectedCreature = -1;
+
     private void Awake()
     {
         collectionButton.onClick.AddListener(OpenCollection);
@@ -60,6 +71,8 @@ public class CollectionUI : MonoBehaviour
 
     private void RefreshCollection()
     {
+        selectedCreature = -1;
+
         for (int i = 0; i < creatureSlots.Length; i++)
         {
             bool isCollected =
@@ -70,14 +83,22 @@ public class CollectionUI : MonoBehaviour
 
             if (isCollected)
             {
-                slotText.text = creatureNames[i] + "\nFOUND";
+                slotText.text = creatureNames[i] + "\nDISCOVERED";
                 creatureSlots[i].interactable = true;
+                creatureSlots[i].image.color = discoveredColor;
             }
             else
             {
-                slotText.text = "???\nNOT FOUND";
+                slotText.text = "???\nUNKNOWN";
                 creatureSlots[i].interactable = false;
+                creatureSlots[i].image.color = lockedColor;
             }
+
+            ColorBlock colors = creatureSlots[i].colors;
+            colors.normalColor = creatureSlots[i].image.color;
+            colors.highlightedColor = selectedColor;
+            colors.pressedColor = selectedColor;
+            creatureSlots[i].colors = colors;
         }
 
         previewText.text = "SELECT A BEAST";
@@ -87,6 +108,15 @@ public class CollectionUI : MonoBehaviour
     {
         if (!GameManager.Instance.IsCreatureCollected(creatureId))
             return;
+
+        selectedCreature = creatureId;
+
+        for (int i = 0; i < creatureSlots.Length; i++)
+        {
+            bool isSelected = i == selectedCreature;
+            creatureSlots[i].image.color =
+                isSelected ? selectedColor : discoveredColor;
+        }
 
         previewText.text =
             creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";

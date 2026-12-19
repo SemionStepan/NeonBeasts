@@ -112,4 +112,17 @@ public class GameManager : MonoBehaviour
             SceneManager.GetActiveScene().buildIndex
         );
     }
+
+    [ContextMenu("Reset Creature Collection")]
+    private void ResetCreatureCollection()
+    {
+        for (int i = 0; i < CreatureCount; i++)
+        {
+            PlayerPrefs.DeleteKey(SaveKeyPrefix + i);
+        }
+
+        PlayerPrefs.Save();
+
+        Debug.Log("Creature collection reset!");
+    }
 }
