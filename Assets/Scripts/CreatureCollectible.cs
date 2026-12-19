@@ -4,20 +4,28 @@ using TMPro;
 
 public class CreatureCollectible : MonoBehaviour
 {
+    [Header("Creature")]
+    [SerializeField, Range(0, 4)]
+    private int creatureId;
+
+    [Header("Interaction")]
     [SerializeField] private TMP_Text interactionText;
+
+    [Header("Animation")]
     [SerializeField] private float rotationSpeed = 70f;
     [SerializeField] private float floatAmplitude = 0.25f;
     [SerializeField] private float floatFrequency = 2f;
 
     private bool playerNearby;
     private bool collected;
-
     private Vector3 startPosition;
 
     private void Start()
     {
         startPosition = transform.position;
-        interactionText.gameObject.SetActive(false);
+
+        if (interactionText != null)
+            interactionText.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -30,9 +38,11 @@ public class CreatureCollectible : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             collected = true;
-            interactionText.gameObject.SetActive(false);
 
-            GameManager.Instance.CollectCreature();
+            if (interactionText != null)
+                interactionText.gameObject.SetActive(false);
+
+            GameManager.Instance.CollectCreature(creatureId);
             Destroy(gameObject);
         }
     }
@@ -52,19 +62,23 @@ public class CreatureCollectible : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerNearby = true;
+        if (!other.CompareTag("Player"))
+            return;
+
+        playerNearby = true;
+
+        if (interactionText != null)
             interactionText.gameObject.SetActive(true);
-        }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerNearby = false;
+        if (!other.CompareTag("Player"))
+            return;
+
+        playerNearby = false;
+
+        if (interactionText != null)
             interactionText.gameObject.SetActive(false);
-        }
     }
 }

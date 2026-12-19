@@ -9,10 +9,15 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    private const int CreatureCount = 5;
+    private const string SaveKeyPrefix = "NeonBeasts_Creature_";
+
     [SerializeField] private TMP_Text counterText;
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject startPanel;
     [SerializeField] private PlayerController playerController;
+
+    private bool[] collectedCreatures = new bool[CreatureCount];
 
     private int collected;
 
@@ -25,8 +30,8 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
-        collected = 0;
 
+        LoadCollection();
         UpdateCounter();
 
         winPanel.SetActive(false);
@@ -46,13 +51,54 @@ public class GameManager : MonoBehaviour
         playerController.enabled = true;
     }
 
-    public void CollectCreature()
+    public void CollectCreature(int creatureId)
     {
+        if (creatureId < 0 || creatureId >= CreatureCount)
+        {
+            Debug.LogError($"Invalid creature ID: {creatureId}");
+            return;
+        }
+
+        if (collectedCreatures[creatureId])
+            return;
+
+        collectedCreatures[creatureId] = true;
         collected++;
+
+        PlayerPrefs.SetInt(SaveKeyPrefix + creatureId, 1);
+        PlayerPrefs.Save();
+
         UpdateCounter();
 
-        if (collected >= 5)
+        if (collected >= CreatureCount)
             winPanel.SetActive(true);
+    }
+
+    public bool IsCreatureCollected(int creatureId)
+    {
+        if (creatureId < 0 || creatureId >= CreatureCount)
+            return false;
+
+        return collectedCreatures[creatureId];
+    }
+
+    public int GetCollectedCount()
+    {
+        return collected;
+    }
+
+    private void LoadCollection()
+    {
+        collected = 0;
+
+        for (int i = 0; i < CreatureCount; i++)
+        {
+            collectedCreatures[i] =
+                PlayerPrefs.GetInt(SaveKeyPrefix + i, 0) == 1;
+
+            if (collectedCreatures[i])
+                collected++;
+        }
     }
 
     private void UpdateCounter()
