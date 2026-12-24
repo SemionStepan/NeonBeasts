@@ -59,7 +59,11 @@ public class AudioManager : MonoBehaviour
         ambienceSource.volume = masterVolume * ambienceVolume;
 
         if (ambience != null)
-            ambienceSource.PlayOneShot(ambience);
+        {
+            ambienceSource.clip = ambience;
+            ambienceSource.loop = true;
+            ambienceSource.Play();
+        }
     }
 
     private void OnDestroy()
