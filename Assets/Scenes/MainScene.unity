@@ -1969,7 +1969,7 @@ MonoBehaviour:
   - {fileID: 2100520061}
   - {fileID: 1811536064}
   - {fileID: 1758209483}
-  previewText: {fileID: 0}
+  previewText: {fileID: 2002378041}
   previewDragon: {fileID: 416262859}
 --- !u!1 &480759675
 GameObject:
@@ -5788,8 +5788,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2002378040}
   - {fileID: 1789095521}
+  - {fileID: 2002378040}
   m_Father: {fileID: 2054242916}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -8247,7 +8247,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 1, g: 0, b: 0.7531109, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
