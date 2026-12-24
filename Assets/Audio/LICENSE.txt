@@ -1,0 +1,14 @@
+Sci-Fi UI & SFX — License
+
+Free to use in any number of personal or commercial projects (games, apps, videos,
+streams, prototypes), modified or unmodified, with no royalties and no attribution
+required (credit is appreciated but optional).
+
+You may NOT resell, re-upload or redistribute the sound files themselves,
+alone or as part of another sound/asset pack, whether free or paid.
+
+All sounds were synthesized from scratch with code (FM synthesis, filtered noise,
+modal synthesis); the code was written with AI assistance.
+No third-party recordings or samples were used.
+
+The files are provided "as is", without warranty of any kind.
