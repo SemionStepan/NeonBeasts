@@ -108,6 +108,7 @@ public class CollectionUI : MonoBehaviour
         Debug.Log("CollectionUI: Preview text updated");
     }
 
+
     private void SelectCreature(int creatureId)
     {
         if (!GameManager.Instance.IsCreatureCollected(creatureId))
@@ -123,13 +124,16 @@ public class CollectionUI : MonoBehaviour
 
         if (creatureId == 0)
         {
+            previewText.gameObject.SetActive(false);
             previewDragon.SetActive(true);
-            previewText.text = "DRAGON";
         }
         else
         {
             previewDragon.SetActive(false);
-            previewText.text = creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";
+            previewText.gameObject.SetActive(true);
+            previewText.text =
+                creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";
         }
     }
+
 }
