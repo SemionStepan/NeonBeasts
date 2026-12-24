@@ -21,14 +21,19 @@ public class AudioManager : MonoBehaviour
     [Header("Ambience")]
     [SerializeField] private AudioClip ambience;
     [SerializeField, Range(0f, 1f)] private float ambienceVolume = 0.15f;
+    [SerializeField] private float fadeInDuration = 2f;
+    [SerializeField] private float fadeOutDuration = 2f;
 
     [Header("Settings")]
     [SerializeField, Range(0f, 1f)] private float masterVolume = 0.6f;
-    [SerializeField, Range(0f, 1f)]
-    private float footstepVolume = 0.25f;
+    [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.25f;
 
     private AudioSource audioSource;
     private AudioSource ambienceSource;
+    private Coroutine ambienceFadeCoroutine;
+
+    private float TargetAmbienceVolume =>
+        masterVolume * ambienceVolume;
 
     private void Awake()
     {
@@ -59,13 +64,16 @@ public class AudioManager : MonoBehaviour
         ambienceSource.playOnAwake = false;
         ambienceSource.loop = true;
         ambienceSource.spatialBlend = 0f;
-        ambienceSource.volume = masterVolume * ambienceVolume;
+        ambienceSource.volume = 0f;
 
         if (ambience != null)
         {
             ambienceSource.clip = ambience;
-            ambienceSource.loop = true;
             ambienceSource.Play();
+
+            ambienceFadeCoroutine = StartCoroutine(
+                FadeAmbience(TargetAmbienceVolume, fadeInDuration)
+            );
         }
     }
 
@@ -81,13 +89,62 @@ public class AudioManager : MonoBehaviour
             audioSource.PlayOneShot(clip);
     }
 
+    private IEnumerator FadeAmbience(float targetVolume, float duration)
+    {
+        float startVolume = ambienceSource.volume;
+
+        if (duration <= 0f)
+        {
+            ambienceSource.volume = targetVolume;
+            yield break;
+        }
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            ambienceSource.volume = Mathf.Lerp(
+                startVolume,
+                targetVolume,
+                elapsed / duration
+            );
+
+            yield return null;
+        }
+
+        ambienceSource.volume = targetVolume;
+
+        if (targetVolume <= 0f)
+            ambienceSource.Stop();
+
+        ambienceFadeCoroutine = null;
+    }
+
+    private void FadeOutAmbience()
+    {
+        if (ambienceFadeCoroutine != null)
+            StopCoroutine(ambienceFadeCoroutine);
+
+        ambienceFadeCoroutine = StartCoroutine(
+            FadeAmbience(0f, fadeOutDuration)
+        );
+    }
+
     public void PlayPanelOpen() => Play(panelOpen);
     public void PlayPanelClose() => Play(panelClose);
     public void PlaySelect() => Play(select);
     public void PlayHover() => Play(hover);
     public void PlayGameStart() => Play(gameStart);
-    public void PlayVictory() => Play(victory);
     public void PlayCreatureCollected() => Play(creatureScan);
+
+    public void PlayVictory()
+    {
+        Play(victory);
+        FadeOutAmbience();
+    }
+
     public void PlayFootstep()
     {
         if (footstep != null)
