@@ -16,6 +16,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip creatureScan;
     [SerializeField] private AudioClip gameStart;
     [SerializeField] private AudioClip victory;
+    [SerializeField] private AudioClip footstep;
 
     [Header("Ambience")]
     [SerializeField] private AudioClip ambience;
@@ -23,6 +24,8 @@ public class AudioManager : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField, Range(0f, 1f)] private float masterVolume = 0.6f;
+    [SerializeField, Range(0f, 1f)]
+    private float footstepVolume = 0.25f;
 
     private AudioSource audioSource;
     private AudioSource ambienceSource;
@@ -85,4 +88,9 @@ public class AudioManager : MonoBehaviour
     public void PlayGameStart() => Play(gameStart);
     public void PlayVictory() => Play(victory);
     public void PlayCreatureCollected() => Play(creatureScan);
+    public void PlayFootstep()
+    {
+        if (footstep != null)
+            audioSource.PlayOneShot(footstep, footstepVolume);
+    }
 }
