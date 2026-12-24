@@ -22,6 +22,12 @@ public class CreatureCollectible : MonoBehaviour
 
     private void Start()
     {
+        if (GameManager.Instance.IsCreatureCollected(creatureId))
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         startPosition = transform.position;
 
         if (interactionText != null)
