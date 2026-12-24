@@ -42,6 +42,8 @@ public class CreatureCollectible : MonoBehaviour
             if (interactionText != null)
                 interactionText.gameObject.SetActive(false);
 
+            AudioManager.Instance?.PlayCreatureCollected();
+
             GameManager.Instance.CollectCreature(creatureId);
             Destroy(gameObject);
         }

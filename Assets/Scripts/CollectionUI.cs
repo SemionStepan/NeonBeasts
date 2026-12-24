@@ -21,26 +21,35 @@ public class CollectionUI : MonoBehaviour
 
     private readonly string[] creatureNames =
     {
-        "DRAGON", "BEAST 2", "BEAST 3", "BEAST 4", "BEAST 5"
+        "DRAGON",
+        "BEAST 2",
+        "BEAST 3",
+        "BEAST 4",
+        "BEAST 5"
     };
 
-    private readonly Color discoveredColor = new Color32(18, 59, 80, 255);
-    private readonly Color lockedColor = new Color32(20, 25, 38, 255);
-    private readonly Color selectedColor = new Color32(0, 170, 210, 255);
+    private readonly Color discoveredColor =
+        new Color32(18, 59, 80, 255);
+
+    private readonly Color lockedColor =
+        new Color32(20, 25, 38, 255);
+
+    private readonly Color selectedColor =
+        new Color32(0, 170, 210, 255);
 
     private int selectedCreature = -1;
 
     private void Awake()
     {
-        Debug.Log("CollectionUI: Awake");
-
         collectionButton.onClick.AddListener(OpenCollection);
         closeButton.onClick.AddListener(CloseCollection);
 
         for (int i = 0; i < creatureSlots.Length; i++)
         {
             int creatureId = i;
-            creatureSlots[i].onClick.AddListener(() => SelectCreature(creatureId));
+            creatureSlots[i].onClick.AddListener(
+                () => SelectCreature(creatureId)
+            );
         }
 
         collectionPanel.SetActive(false);
@@ -49,7 +58,7 @@ public class CollectionUI : MonoBehaviour
 
     private void OpenCollection()
     {
-        Debug.Log("CollectionUI: OpenCollection");
+        AudioManager.Instance?.PlayPanelOpen();
 
         collectionButton.gameObject.SetActive(false);
         collectionPanel.SetActive(true);
@@ -59,6 +68,8 @@ public class CollectionUI : MonoBehaviour
 
     private void CloseCollection()
     {
+        AudioManager.Instance?.PlayPanelClose();
+
         collectionPanel.SetActive(false);
         collectionButton.gameObject.SetActive(true);
         previewDragon.SetActive(false);
@@ -66,15 +77,16 @@ public class CollectionUI : MonoBehaviour
 
     private void RefreshCollection()
     {
-        Debug.Log("CollectionUI: RefreshCollection");
-
         selectedCreature = -1;
         previewDragon.SetActive(false);
 
         for (int i = 0; i < creatureSlots.Length; i++)
         {
-            bool isCollected = GameManager.Instance.IsCreatureCollected(i);
-            TMP_Text slotText = creatureSlots[i].GetComponentInChildren<TMP_Text>();
+            bool isCollected =
+                GameManager.Instance.IsCreatureCollected(i);
+
+            TMP_Text slotText =
+                creatureSlots[i].GetComponentInChildren<TMP_Text>();
 
             if (isCollected)
             {
@@ -96,23 +108,16 @@ public class CollectionUI : MonoBehaviour
             creatureSlots[i].colors = colors;
         }
 
-        if (previewText == null)
-        {
-            Debug.LogError("CollectionUI: Preview Text is NOT assigned!");
-            return;
-        }
-
         previewText.text = "SELECT A BEAST";
         previewText.gameObject.SetActive(true);
-
-        Debug.Log("CollectionUI: Preview text updated");
     }
-
 
     private void SelectCreature(int creatureId)
     {
         if (!GameManager.Instance.IsCreatureCollected(creatureId))
             return;
+
+        AudioManager.Instance?.PlaySelect();
 
         selectedCreature = creatureId;
 
@@ -135,5 +140,4 @@ public class CollectionUI : MonoBehaviour
                 creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";
         }
     }
-
 }

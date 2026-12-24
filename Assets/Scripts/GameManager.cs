@@ -18,7 +18,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerController playerController;
 
     private bool[] collectedCreatures = new bool[CreatureCount];
-
     private int collected;
 
     private void Awake()
@@ -49,6 +48,8 @@ public class GameManager : MonoBehaviour
     {
         startPanel.SetActive(false);
         playerController.enabled = true;
+
+        AudioManager.Instance?.PlayGameStart();
     }
 
     public void CollectCreature(int creatureId)
@@ -71,7 +72,10 @@ public class GameManager : MonoBehaviour
         UpdateCounter();
 
         if (collected >= CreatureCount)
+        {
             winPanel.SetActive(true);
+            AudioManager.Instance?.PlayVictory();
+        }
     }
 
     public bool IsCreatureCollected(int creatureId)

@@ -3229,10 +3229,11 @@ MonoBehaviour:
   select: {fileID: 8300000, guid: ece40f4c960fac24681e6e67b25a83fa, type: 3}
   hover: {fileID: 8300000, guid: c5ac8700e1578334c90cf06f08ac14c7, type: 3}
   creatureScan: {fileID: 8300000, guid: ac3376bb839338b4ba0cf1e396703264, type: 3}
-  scanComplete: {fileID: 8300000, guid: b9a52aa8bd8f5ff428e7f5f9c4ec83bd, type: 3}
+  scanComplete: {fileID: 0}
   gameStart: {fileID: 8300000, guid: baeb5fb9d5ab731418ff7b95a5e03996, type: 3}
   victory: {fileID: 8300000, guid: ada1d4cc3dcf4444d862d18a4ac48dc5, type: 3}
   masterVolume: 0.7
+  scanCompleteDelay: 1.1
 --- !u!4 &777231068
 Transform:
   m_ObjectHideFlags: 0

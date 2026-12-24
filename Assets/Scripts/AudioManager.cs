@@ -14,14 +14,18 @@ public class AudioManager : MonoBehaviour
 
     [Header("Gameplay")]
     [SerializeField] private AudioClip creatureScan;
-    [SerializeField] private AudioClip scanComplete;
     [SerializeField] private AudioClip gameStart;
     [SerializeField] private AudioClip victory;
 
+    [Header("Ambience")]
+    [SerializeField] private AudioClip ambience;
+    [SerializeField, Range(0f, 1f)] private float ambienceVolume = 0.15f;
+
     [Header("Settings")]
-    [SerializeField, Range(0f, 1f)] private float masterVolume = 0.7f;
+    [SerializeField, Range(0f, 1f)] private float masterVolume = 0.6f;
 
     private AudioSource audioSource;
+    private AudioSource ambienceSource;
 
     private void Awake()
     {
@@ -32,14 +36,30 @@ public class AudioManager : MonoBehaviour
         }
 
         Instance = this;
-        audioSource = GetComponent<AudioSource>();
 
-        if (audioSource == null)
+        AudioSource[] sources = GetComponents<AudioSource>();
+
+        if (sources.Length > 0)
+            audioSource = sources[0];
+        else
             audioSource = gameObject.AddComponent<AudioSource>();
+
+        if (sources.Length > 1)
+            ambienceSource = sources[1];
+        else
+            ambienceSource = gameObject.AddComponent<AudioSource>();
 
         audioSource.playOnAwake = false;
         audioSource.volume = masterVolume;
         audioSource.spatialBlend = 0f;
+
+        ambienceSource.playOnAwake = false;
+        ambienceSource.loop = true;
+        ambienceSource.spatialBlend = 0f;
+        ambienceSource.volume = masterVolume * ambienceVolume;
+
+        if (ambience != null)
+            ambienceSource.PlayOneShot(ambience);
     }
 
     private void OnDestroy()
@@ -50,7 +70,7 @@ public class AudioManager : MonoBehaviour
 
     private void Play(AudioClip clip)
     {
-        if (clip != null && audioSource != null)
+        if (clip != null)
             audioSource.PlayOneShot(clip);
     }
 
@@ -60,21 +80,5 @@ public class AudioManager : MonoBehaviour
     public void PlayHover() => Play(hover);
     public void PlayGameStart() => Play(gameStart);
     public void PlayVictory() => Play(victory);
-
-    public void PlayCreatureCollected()
-    {
-        if (creatureScan == null)
-            return;
-
-        Play(creatureScan);
-
-        if (scanComplete != null)
-            StartCoroutine(PlayScanComplete());
-    }
-
-    private IEnumerator PlayScanComplete()
-    {
-        yield return new WaitForSeconds(0.65f);
-        Play(scanComplete);
-    }
+    public void PlayCreatureCollected() => Play(creatureScan);
 }
