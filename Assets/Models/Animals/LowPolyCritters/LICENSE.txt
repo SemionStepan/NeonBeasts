@@ -1,0 +1,7 @@
+Low Poly Critters: Licence
+
+You may use these models in commercial and non-commercial projects (games, apps, videos, renders), and modify them however you like.
+Credit is appreciated but not required.
+You may not resell or redistribute the models themselves as a standalone asset pack, modified or not.
+
+Made with AI: every model was built by Blender Python code written by an AI (Claude), then checked by script and by an AI review pass.
