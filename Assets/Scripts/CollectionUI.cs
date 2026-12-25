@@ -15,17 +15,21 @@ public class CollectionUI : MonoBehaviour
     [Header("Creature Slots")]
     [SerializeField] private Button[] creatureSlots = new Button[5];
 
-    [Header("Preview")]
+    [Header("Preview Models")]
     [SerializeField] private TMP_Text previewText;
     [SerializeField] private GameObject previewDragon;
+    [SerializeField] private GameObject previewWolf;
+    [SerializeField] private GameObject previewFox;
+    [SerializeField] private GameObject previewBear;
+    [SerializeField] private GameObject previewDeer;
 
     private readonly string[] creatureNames =
     {
         "DRAGON",
-        "BEAST 2",
-        "BEAST 3",
-        "BEAST 4",
-        "BEAST 5"
+        "WOLF",
+        "FOX",
+        "BEAR",
+        "DEER"
     };
 
     private readonly Color discoveredColor =
@@ -39,8 +43,19 @@ public class CollectionUI : MonoBehaviour
 
     private int selectedCreature = -1;
 
+    private GameObject[] previewModels;
+
     private void Awake()
     {
+        previewModels = new GameObject[]
+        {
+            previewDragon,
+            previewWolf,
+            previewFox,
+            previewBear,
+            previewDeer
+        };
+
         collectionButton.onClick.AddListener(OpenCollection);
         closeButton.onClick.AddListener(CloseCollection);
 
@@ -53,7 +68,7 @@ public class CollectionUI : MonoBehaviour
         }
 
         collectionPanel.SetActive(false);
-        previewDragon.SetActive(false);
+        HideAllPreviews();
     }
 
     private void OpenCollection()
@@ -72,13 +87,14 @@ public class CollectionUI : MonoBehaviour
 
         collectionPanel.SetActive(false);
         collectionButton.gameObject.SetActive(true);
-        previewDragon.SetActive(false);
+
+        HideAllPreviews();
     }
 
     private void RefreshCollection()
     {
         selectedCreature = -1;
-        previewDragon.SetActive(false);
+        HideAllPreviews();
 
         for (int i = 0; i < creatureSlots.Length; i++)
         {
@@ -127,17 +143,31 @@ public class CollectionUI : MonoBehaviour
                 i == selectedCreature ? selectedColor : discoveredColor;
         }
 
-        if (creatureId == 0)
+        HideAllPreviews();
+
+        if (creatureId >= 0 && creatureId < previewModels.Length &&
+            previewModels[creatureId] != null)
         {
             previewText.gameObject.SetActive(false);
-            previewDragon.SetActive(true);
+            previewModels[creatureId].SetActive(true);
         }
         else
         {
-            previewDragon.SetActive(false);
             previewText.gameObject.SetActive(true);
-            previewText.text =
-                creatureNames[creatureId] + "\n\n3D PREVIEW COMING SOON";
+            previewText.text = creatureNames[creatureId] +
+                "\n\nPREVIEW NOT ASSIGNED";
+        }
+    }
+
+    private void HideAllPreviews()
+    {
+        if (previewModels == null)
+            return;
+
+        foreach (GameObject model in previewModels)
+        {
+            if (model != null)
+                model.SetActive(false);
         }
     }
 }
